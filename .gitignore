@@ -8,3 +8,8 @@ pom.xml.asc
 /.nrepl-port
 .hgignore
 .hg/
+.opengrok/
+.clj-kondo/
+.lsp/
+.cpcache/
+/lib

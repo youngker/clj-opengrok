@@ -1,0 +1,23 @@
+{:paths ["src" "resources"]
+
+ ;; OpenGrok and its dependencies come from the release of OpenGrok, see
+ ;; opengrok-version in build.clj.
+ :deps
+ {org.clojure/clojure {:mvn/version "1.12.6"}
+  org.clojure/tools.cli {:mvn/version "1.4.256"}
+  org.clojure/tools.logging {:mvn/version "1.3.1"}
+  org.slf4j/slf4j-simple {:mvn/version "2.0.13"
+                          :exclusions [org.slf4j/slf4j-api]}}
+
+ :aliases
+ {:run
+  {:extra-paths ["lib/*"]
+   :jvm-opts ["-Xmx2g"
+              "--enable-native-access=ALL-UNNAMED"
+              "-Djava.util.logging.config.file=logging.properties"
+              "-Dclojure.tools.logging.factory=clojure.tools.logging.impl/jul-factory"]
+   :main-opts ["-m" "clj-opengrok.core"]
+   :global-vars {*warn-on-reflection* true}}
+  :build
+  {:deps {io.github.clojure/tools.build {:mvn/version "0.10.8"}}
+   :ns-default build}}}
